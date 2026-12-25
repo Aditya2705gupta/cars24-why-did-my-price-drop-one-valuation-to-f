@@ -7,37 +7,196 @@
     /* Product deck: 16:9 landscape slides, one point per slide. check.sh prints it to report/report.pdf. */
     @page { size: 13.333in 7.5in; margin: 0; }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #1c1e21; }
+    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #12141a; }
     section { width: 13.333in; height: 7.5in; padding: 0.7in 0.8in; page-break-after: always; overflow: hidden;
               display: flex; flex-direction: column; gap: 0.25in; }
     section:last-child { page-break-after: auto; }
     h1 { font-size: 40px; margin: 0; line-height: 1.15; }
-    h2 { font-size: 30px; margin: 0; line-height: 1.2; }   /* the slide's point, as a full sentence */
-    .sub { color: #65676b; font-size: 18px; }
+    h2 { font-size: 30px; margin: 0; line-height: 1.2; }
+    .sub { color: #555a66; font-size: 18px; margin: 0; }
     .cols { display: flex; gap: 0.5in; flex: 1; min-height: 0; }
     .cols > * { flex: 1; min-width: 0; }
-    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid #e4e6eb; border-radius: 8px; }
-    blockquote { margin: 0; padding-left: 16px; border-left: 3px solid #0866ff; color: #444; }
-    table { border-collapse: collapse; font-size: 17px; }
-    th, td { border-bottom: 1px solid #e4e6eb; padding: 6px 12px; text-align: left; }
-    footer { margin-top: auto; font-size: 13px; color: #65676b; }
+    .shots { display: flex; gap: 0.35in; flex: 1; min-height: 0; }
+    .shots figure { margin: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .shots img { height: 4.1in; width: 100%; object-fit: cover; object-position: top; border: 1px solid #dcdce4; border-radius: 8px; }
+    .shots figcaption { font-size: 16px; color: #33363d; }
+    img.proto { width: 100%; height: 4.7in; object-fit: cover; object-position: top; border: 1px solid #dcdce4; border-radius: 8px; }
+    blockquote { margin: 0 0 22px; padding-left: 16px; border-left: 3px solid #4736fe; color: #2b2d33; font-size: 23px; }
+    blockquote cite { display: block; font-size: 15px; color: #555a66; font-style: normal; margin-top: 6px; }
+    table { border-collapse: collapse; font-size: 18px; }
+    th, td { border-bottom: 1px solid #dcdce4; padding: 7px 14px; text-align: left; vertical-align: top; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    footer { margin-top: auto; font-size: 13px; color: #555a66; }
+    .big { font-size: 60px; font-weight: 700; line-height: 1; margin: 0 0 8px; color: #4736fe; }
+    .bars { display: grid; grid-template-columns: 2.4in 1fr 2.6in; gap: 12px 14px; align-items: center; font-size: 19px; }
+    .bars .b { height: 28px; background: #8a909c; border-radius: 0 4px 4px 0; }
+    .bars .b.hot { background: #c2283f; }
+    .bars .b.ok { background: #1e7a3d; }
+    .bars .v { font-variant-numeric: tabular-nums; }
+    ol.why { margin: 0; padding-left: 26px; } ol.why li { margin-bottom: 14px; }
+    ol.why small { display: block; color: #555a66; font-size: 15px; }
+    .mock { border: 1px solid #dcdce4; border-radius: 18px; padding: 20px 22px; font-size: 17px; }
+    .mock h3 { margin: 0 0 8px; font-size: 21px; }
+    .mock .row { display: flex; justify-content: space-between; border-top: 1px solid #ececf2; padding: 6px 0; font-variant-numeric: tabular-nums; }
+    .mock .row.t { font-weight: 700; }
+    .mock .row.bank { background: #eeecff; color: #2a1fb0; font-weight: 700; padding: 8px 10px; border-radius: 8px; border: 0; margin-top: 6px; }
+    .mock .e { background: #f3f3f6; padding: 10px 12px; border-radius: 8px; margin: 8px 0; color: #444; }
   </style>
 </head>
 <body>
-  <!-- 10–12 slides. Headline = the point. Few words, one real screen or one chart per slide. -->
   <section>
-    <h1>Why did my price drop: one valuation-to-final-offer breakdown before I accept</h1>
-    <p class="sub">An independent product case study on Cars24 by Aditya Gupta, NSUT.</p>
-    <footer>Not affiliated with or endorsed by Cars24.</footer>
+    <h1>Show Cars24 sellers why the final offer is lower, before they tap Accept</h1>
+    <p class="sub">One screen between the final offer and Accept: the instant estimate, each inspection deduction in rupees, the dealer
+      bids, and the amount that reaches the bank.<br>An independent product case study on Cars24 by Aditya Gupta, B.Tech, NSUT.</p>
+    <footer>Not affiliated with or endorsed by Cars24. Sizing uses 4,000 synthetic seller journeys, not Cars24 data. Screens are from a phone
+      walk-through of the Cars24 Android app on 26 Dec 2026.</footer>
   </section>
-  <section><h2>REPLACE: the problem, in one sentence</h2></section>
-  <section><h2>REPLACE: who feels it</h2><!-- 2–3 real review quotes from RESEARCH.md, with sources --></section>
-  <section><h2>REPLACE: where it happens in the journey</h2><!-- real screens from report/screens/ --></section>
-  <section><h2>REPLACE: the root cause</h2><!-- the why chain, with evidence --></section>
-  <section><h2>REPLACE: the fix</h2><!-- one feature to add, change or remove; before and after --></section>
-  <section><h2>REPLACE: try the prototype</h2><!-- screenshot + live link --></section>
-  <section><h2>REPLACE: how we know it worked</h2><!-- success metric, guardrail, A/B plan, sizing from the code --></section>
-  <section><h2>REPLACE: risks and trade-offs</h2></section>
-  <section><h2>REPLACE: what I'd do next</h2><!-- and how I used AI, and how I checked it --></section>
+
+  <section>
+    <h2>Cars24 sells speed and a data-backed price; the trust breaks when the final offer comes in lower</h2>
+    <div class="cols">
+      <div><p class="big">20,000+</p><p>verified dealers bid in the live auction, after a free 300-point doorstep inspection. The instant
+        valuation draws on over 10 lakh real transactions.</p></div>
+      <div><p class="big">Recurring</p><p>review theme: inspection and pricing disputes, with sellers who feel the online quote is taken apart
+        at inspection. It sits next to RC-transfer and refund delays.</p></div>
+    </div>
+    <footer>Sources via RESEARCH.md: Cars24 sell-car page and "How to sell your used car" article (checked Dec 2026); Vouchmeter review summary
+      (12 Nov 2026); Trustpilot Cars24 India (checked Dec 2026). Reviews are individual allegations.</footer>
+  </section>
+
+  <section>
+    <h2>The seller anchors on the estimate, and the app's only caveat sits in a support FAQ</h2>
+    <div>
+      <blockquote>"The online valuation indicates the estimated range you can get for your car, considering it is in a picture-perfect
+        condition."<cite>Cars24 app, Help &amp; Support, found only by searching "price" (screen 44)</cite></blockquote>
+      <blockquote>"It's been more then 4 months and still they are unable to give me the physical copy of RC"
+        <cite>Trustpilot, 1 Nov 2026: a paperwork complaint, but the same pattern of a seller who can't see what is happening</cite></blockquote>
+      <p class="sub">Who feels it: a first-time seller deciding in one day whether the offer is fair. Inside Cars24: supply and inspections
+        (conversion), pricing and auction (bids), CX (price-dispute and refund contacts).</p>
+    </div>
+    <footer>Reviewer names left out. Quotes via RESEARCH.md and research/teardown.md.</footer>
+  </section>
+
+  <section>
+    <h2>The journey sets a high anchor and never says what can lower it</h2>
+    <div class="shots">
+      <figure><img src="screens/52_sell_saved_estimate.png" alt="Sell tab card: Looking for a better price? Book inspection now! Estimated price 4.05L to 4.48L"><figcaption>Sell tab: the
+        estimate is kept as "Looking for a better price?", a floor to beat.</figcaption></figure>
+      <figure><img src="screens/44_support_price_search.png" alt="Support FAQ search for price"><figcaption>The "picture-perfect condition"
+        caveat: four taps and a typed search away.</figcaption></figure>
+      <figure><img src="screens/45_support_price_how.png" alt="Support FAQ listing the factors in the final offer"><figcaption>The FAQ lists
+        what the offer reflects. The 9-step form asks none of it.</figcaption></figure>
+    </div>
+    <footer>Cars24 Android app, Gurgaon, 26 Dec 2026, test entry for a 2020 Swift VXI. Sell funnel to the price: 11 taps, about 60 seconds.
+      Full walk in research/teardown.md.</footer>
+  </section>
+
+  <section>
+    <h2>Root cause: the offer arrives as one number, though the reasons behind it already exist</h2>
+    <ol class="why">
+      <li>Sellers walk away or call support when the offer is below the estimate.<small>In the sample, acceptance falls from 79.1% inside the
+        range to 29.0% at 15% or more below.</small></li>
+      <li>Why? They can't tell a fair drop from a lowball.<small>The final-offer step shows the offer, not the findings or the bids.</small></li>
+      <li>Why? The estimate never said what it assumed.<small>"Picture-perfect condition" lives in a support FAQ (screen 44); the form asks no
+        condition questions (screen 15).</small></li>
+      <li>Why? Inspection, auction and offer live in different places.<small>The 300-point report and the dealer bids exist, but not on the
+        seller's decision screen.</small></li>
+      <li>So the fix is to put the arithmetic on that screen.<small>No change to inspection standards or bidding.</small></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The further the offer falls below the estimate, the fewer sellers accept and the more call</h2>
+    <div class="bars">
+      <div>Inside the range</div><div class="b ok" style="width:79.1%"></div><div class="v">79.1% accept, 30 calls</div>
+      <div>0 to 5% below</div><div class="b" style="width:73.1%"></div><div class="v">73.1% accept, 47 calls</div>
+      <div>5 to 10% below</div><div class="b" style="width:60.1%"></div><div class="v">60.1% accept, 98 calls</div>
+      <div>10 to 15% below</div><div class="b hot" style="width:46.8%"></div><div class="v">46.8% accept, 228 calls</div>
+      <div>15% or more below</div><div class="b hot" style="width:29.0%"></div><div class="v">29.0% accept, 344 calls</div>
+    </div>
+    <p class="sub">Calls = price-dispute contacts per 1,000 inspections. 66.3% of offers land below the range. Findings explain 59.2% of the rupee
+      drop, yet a drop that findings fully justify loses sellers about as often (65.8% accept) as one they barely explain (67.1%).</p>
+    <footer>Synthetic: 4,000 inspected cars, 13 cities, 8 weeks. Seller behaviour is my assumption. Queries acceptance_by_gap,
+      estimate_to_offer_bridge and acceptance_by_explained_share in sql/queries.sql.</footer>
+  </section>
+
+  <section>
+    <h2>The fix: one ledger from estimate to bank, with a photo and a reason for every deduction</h2>
+    <div class="cols">
+      <div class="mock"><p class="sub">Today (my reconstruction)</p><h3>Your final offer: ₹3,70,000</h3>
+        <p class="e">Highest bid from our dealer auction.</p>
+        <p>Accept or decline. "Why is my offer lower?" opens a general FAQ: no finding, no rupee amount.</p></div>
+      <div class="mock"><p class="sub">With the breakdown: 2020 Maruti Brezza</p>
+        <div class="row"><span>Online estimate (middle of ₹4.07L to ₹4.50L)</span><span>₹4,28,500</span></div>
+        <div class="row"><span>Clutch wear</span><span>−₹20,400</span></div>
+        <div class="row"><span>Two tyres worn</span><span>−₹11,900</span></div>
+        <div class="row"><span>Repainted door</span><span>−₹6,900</span></div>
+        <div class="row"><span>Dealer bids (highest of 87)</span><span>−₹19,300</span></div>
+        <div class="row t"><span>Final offer</span><span>₹3,70,000</span></div>
+        <div class="row bank"><span>Reaches your bank today</span><span>₹3,70,000</span></div>
+        <p style="margin:10px 0 0;font-size:15px">Tap a deduction: photo, reason, and for the top one "What if I fix this first?" (repair about ₹17,500,
+          adds about ₹2,900).</p></div>
+    </div>
+    <footer>Sample car from breakdown.py. No Cars24 fee appears in the research, so the ledger has none; a challan holdback adds one line when present.</footer>
+  </section>
+
+  <section>
+    <h2>The prototype: today's offer vs the breakdown, and a team view that sizes it</h2>
+    <img class="proto" src="screens/prototype.png" alt="Prototype at desktop width: flowchart and the breakdown screen in a Cars24-style phone">
+    <footer>Live link in the README. Try: tap "Clutch wear", then Accept; switch to "Today's app"; in the team view, move the slider and open a car.</footer>
+  </section>
+
+  <section>
+    <h2>In the sample, acceptance rises from 69.2% to 75.7% and price calls fall from 70 to 42 per 1,000</h2>
+    <div class="bars">
+      <div>Accept today</div><div class="b" style="width:69.2%"></div><div class="v">69.2%</div>
+      <div>With breakdown</div><div class="b ok" style="width:75.7%"></div><div class="v">75.7%, +65 per 1,000</div>
+      <div>Calls today</div><div class="b hot" style="width:70%"></div><div class="v">70 per 1,000</div>
+      <div>With breakdown</div><div class="b ok" style="width:42%"></div><div class="v">42 per 1,000</div>
+    </div>
+    <table>
+      <tr><th>Assumption</th><td>A seller still holds half of each itemised deduction against the offer. The part no finding explains counts in full.</td></tr>
+      <tr><th>Where the gain is</th><td>Biggest at 10 to 15% below the range: 43.2% to 62.9% accept. None inside the range, none for a weak auction.</td></tr>
+    </table>
+    <footer>Expected values from breakdown.py over 4,000 synthetic journeys. At 100% held, the lift is zero; the team view slider shows the range.</footer>
+  </section>
+
+  <section>
+    <h2>Success is acceptance below the range; price-dispute calls must not rise</h2>
+    <table>
+      <tr><th>Success metric</th><td>Final-offer acceptance among sellers whose offer is below the instant range</td></tr>
+      <tr><th>Guardrails</th><td>Price-dispute contacts per 1,000 inspections; accepted deals later cancelled or disputed</td></tr>
+      <tr><th>A/B test</th><td>Randomise by seller at the final-offer step: breakdown screen vs today's offer screen</td></tr>
+      <tr><th>Size and length</th><td>3,958 sellers per arm to see +3 points from 63.7%; at least 4 weeks to cover weekday and weekend inspections</td></tr>
+      <tr><th>Decision</th><td>Ship if acceptance rises 3+ points and contacts don't rise; read the 10%+ gap buckets separately</td></tr>
+    </table>
+    <footer>Sample size: two proportions, alpha 0.05, power 0.8 (ab_size in breakdown.py).</footer>
+  </section>
+
+  <section>
+    <h2>The trade-off: plain deductions may cost some acceptances, but an informed yes is less likely to turn into a dispute</h2>
+    <table>
+      <tr><th>Risk</th><th>What I'd do</th></tr>
+      <tr><td>Harsh findings, shown plainly, push sellers to decline</td><td>Measure it in the A/B; my model can't show this loss, so the test must</td></tr>
+      <tr><td>Sellers argue each line</td><td>Photo and one-line reason per deduction; "Question a finding" hands over to a person with the report attached</td></tr>
+      <tr><td>The "dealer bids" line looks like a hidden cut</td><td>Name it plainly and show the bid count; it is the market, not a fee</td></tr>
+      <tr><td>"Fix it first" sends sellers away</td><td>Show it only when the repair pays, with the quote still valid; track return rate</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Next: run the queries on real offers, then test the screen in one city</h2>
+    <div class="cols">
+      <div><p><b>Next</b></p><ol class="why">
+        <li>Load real inspection findings, bids and offers; rerun the six queries.</li>
+        <li>Check how much of the real drop the findings explain.</li>
+        <li>Pilot in one city, then the A/B test.</li>
+        <li>Later: the AI explainer, answering only from approved pricing and inspection content.</li></ol></div>
+      <div><p><b>How I used AI</b></p><p>Claude drafted the data generator, SQL, bridge code, prototype and this deck. I checked the Brezza
+        ledger by hand, made SQL and Python agree on every gap bucket (a test), and wrote three hand-made test cases. One correction: my first
+        pandas check cut the buckets differently from the SQL, so the counts disagreed; both now use the same edges.</p></div>
+    </div>
+    <footer>The same ledger fits any platform that quotes before inspecting and settles after: dealer auctions and fixed-price retail alike.</footer>
+  </section>
 </body>
 </html>

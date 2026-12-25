@@ -1,23 +1,27 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "product",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
+    "kind": "synthetic",
     "urls": [],
-    "why": ""
+    "why": "Cars24's inspection, auction and offer data is not public. 4,000 seller journeys are simulated to a fixed seed, shaped to public facts (62% tier-2 share, the ₹4.05L-₹4.48L estimate seen in the app) and labelled synthetic."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "Show sellers why the final offer is lower, before they accept",
+  "summary": "Cars24 sellers get an instant estimate, then a lower final offer after inspection with no itemised reason. I built a one-screen breakdown (estimate, each deduction in rupees, dealer bids, amount to the bank) and sized it on 4,000 synthetic journeys: acceptance 69.2% to 75.7%, price-dispute contacts 70 to 42 per 1,000 inspections, under stated assumptions.",
+  "pitch": "I prototyped one screen for Cars24's sell flow that shows, before Accept, how the instant estimate became the final offer, deduction by deduction. On a synthetic sample it lifts acceptance from 69.2% to 75.7%.",
+  "headlineMetric": "Final-offer acceptance 69.2% → 75.7%; price-dispute contacts 70 → 42 per 1,000 inspections (synthetic, assumed seller response)",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Product thinking",
+    "Customer empathy",
+    "Business analysis",
+    "AI prototyping"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "Sellers see an instant estimate, then a lower final offer after inspection with no itemised reason, and must accept or walk away.",
+    "evidence": "Inspection and pricing disputes are a recurring Cars24 review theme, and the app only says the estimate assumes picture-perfect condition inside a support FAQ.",
+    "solution": "One screen before Accept: the online estimate, each inspection deduction in rupees with a photo and reason, dealer bids, any holdback, and the amount that reaches the bank.",
+    "tryFirst": "Tap \"Clutch wear\" in the phone, then \"Accept\"."
   }
 }
