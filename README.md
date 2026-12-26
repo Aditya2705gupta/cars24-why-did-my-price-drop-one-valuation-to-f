@@ -3,7 +3,7 @@
 An independent project on **Cars24**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by Cars24.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Deck:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://cars24-why-did-my-price-drop-one-va.vercel.app  ·  **Deck:** [report/report.pdf](report/report.pdf)
 
 > Synthetic data: 4,000 inspected cars in 13 cities over 8 weeks, generated to a fixed seed and shaped to public
 > facts and the phone walk-through. Findings are illustrative, not Cars24's real numbers.
